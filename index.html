@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova - Teknologi Untuk Masa Depan</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#0f0f12;color:#fff;line-height:1.6}
+  a{text-decoration:none;color:inherit}
+  /* NAVBAR BEDA: STICKY ATAS + PILL */
+  nav{
+    position:sticky;top:12px;z-index:99;
+    max-width:980px;margin:12px auto 0;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:100px;
+    padding:12px 20px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .logo{font-size:22px;font-weight:900;letter-spacing:-.5px}
+  .logo span{color:#ff6b00}
+  .menu{display:flex;gap:18px;font-size:14px;font-weight:600;color:#ccc}
+  .menu a:hover{color:#ff6b00}
+  .btn-nav{background:#ff6b00;color:#fff;padding:8px 16px;border-radius:100px;font-weight:700;font-size:13px}
+
+  /* HERO BEDA: SPLIT KIRI-KANAN + GRADIENT ORANYE */
+  .hero{
+    max-width:1100px;margin:40px auto;padding:0 20px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;
+  }
+  .hero-badge{display:inline-block;background:#2a1a0d;color:#ff9a3d;border:1px solid #ff6b0033;padding:6px 12px;border-radius:100px;font-size:12px;font-weight:700;margin-bottom:16px}
+  .hero h1{font-size:52px;line-height:1.05;letter-spacing:-2px}
+  .hero h1 em{color:#ff6b00;font-style:normal}
+  .hero p{color:#aaa;margin:16px 0 24px;max-width:480px}
+  .hero-btns{display:flex;gap:12px}
+  .btn-utama{background:#ff6b00;padding:13px 22px;border-radius:12px;font-weight:800}
+  .btn-kedua{background:#1e1e22;border:1px solid #333;padding:13px 22px;border-radius:12px;font-weight:700}
+  .hero-card{
+    background:linear-gradient(160deg,#ff6b00,#ff2d55);
+    border-radius:24px;padding:28px;position:relative;overflow:hidden;min-height:340px;
+  }
+  .hero-card h3{font-size:28px;line-height:1.2}
+  .hero-card p{color:#ffe8d9;margin-top:10px;font-size:14px}
+  .stat-row{display:flex;gap:10px;margin-top:28px}
+  .stat{background:rgba(0,0,0,.25);backdrop-filter:blur(5px);padding:14px;border-radius:14px;flex:1}
+  .stat b{font-size:22px;display:block}
+  .stat span{font-size:12px;opacity:.9}
+
+  /* SECTION */
+  .wrap{max-width:1100px;margin:0 auto;padding:60px 20px}
+  .label{color:#ff6b00;font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+  .judul{font-size:32px;margin:8px 0 12px;letter-spacing:-1px}
+  .sub{color:#999;max-width:600px}
+
+  /* TENTANG BEDA: 2 KOLOM + LIST CHECK */
+  .tentang{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .tentang-box{background:#1a1a1e;border:1px solid #2a2a2e;border-radius:20px;padding:24px}
+  .check{list-style:none;margin-top:16px;display:grid;gap:10px}
+  .check li{font-size:15px;color:#ddd}
+  .check li::before{content:"✓ ";color:#ff6b00;font-weight:900}
+
+  /* LAYANAN BEDA: HORIZONTAL CARD + NOMOR */
+  .layanan-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:28px}
+  .card{background:#16161a;border:1px solid #26262b;border-radius:18px;padding:22px;transition:.2s}
+  .card:hover{border-color:#ff6b00;transform:translateY(-4px)}
+  .card .angka{font-size:13px;color:#ff6b00;font-weight:900}
+  .card h3{margin:12px 0 6px;font-size:19px}
+  .card p{color:#999;font-size:14px}
+  .card .icon{width:48px;height:48px;background:#ff6b0022;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
+
+  /* PORTOFOLIO BEDA: GRID GAMBAR WARNA */
+  .porto-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:28px}
+  .porto{height:180px;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+  .porto b{font-size:18px}
+  .porto span{font-size:13px;opacity:.9}
+  .p1{background:linear-gradient(135deg,#6a11cb,#2575fc)}
+  .p2{background:linear-gradient(135deg,#11998e,#38ef7d)}
+  .p3{background:linear-gradient(135deg,#f7971e,#ffd200);color:#222}
+
+  /* KONTAK BEDA: FORM KANAN + INFO KIRI */
+  .kontak{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;background:#ff6b00;border-radius:24px;padding:28px;color:#fff;margin-top:10px}
+  .kontak h2{font-size:30px;line-height:1.1}
+  .kontak p{opacity:.9;font-size:14px;margin-top:10px}
+  form{background:#fff;border-radius:18px;padding:20px;display:grid;gap:12px}
+  input,textarea{width:100%;padding:13px 14px;border:1.5px solid #eee;border-radius:12px;font-size:14px;outline:none;color:#222}
+  input:focus,textarea:focus{border-color:#ff6b00}
+  form button{background:#111;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;cursor:pointer}
+
+  footer{text-align:center;padding:24px;color:#666;font-size:13px}
+
+  @media(max-width:768px){
+    .hero{grid-template-columns:1fr}
+    .hero h1{font-size:38px}
+    .tentang,.kontak,.layanan-grid,.porto-grid{grid-template-columns:1fr}
+    .menu{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Tech<span>Nova</span>.</div>
+  <div class="menu">
+    <a href="#">Rumah</a><a href="#tentang">Tentang</a><a href="#layanan">Layanan</a><a href="#porto">Portofolio</a>
+  </div>
+  <a href="#kontak" class="btn-nav">Hubungi Kami →</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <span class="hero-badge">● SOLUSI DIGITAL TERPERCAYA</span>
+    <h1>Bangun Bisnis<br><em>Lebih Cepat</em><br>Dengan Teknologi.</h1>
+    <p>Kami bantu bisnis Anda naik level lewat website modern, aplikasi, dan sistem digital yang mudah dipakai pelanggan.</p>
+    <div class="hero-btns">
+      <a href="#layanan" class="btn-utama">Lihat Layanan</a>
+      <a href="#porto" class="btn-kedua">Lihat Portofolio</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>Website Anda,<br>Siap Dalam 7 Hari.</h3>
+    <p>Tanpa ribet, tanpa coding. Tinggal ceritakan bisnis Anda, kami yang kerjakan.</p>
+    <div class="stat-row">
+      <div class="stat"><b>120+</b><span>Proyek Selesai</span></div>
+      <div class="stat"><b>98%</b><span>Klien Puas</span></div>
+      <div class="stat"><b>7 Hari</b><span>Rata-rata Jadi</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap" id="tentang">
+  <div class="tentang">
+    <div>
+      <span class="label">Tentang Kami</span>
+      <h2 class="judul">Bukan Sekedar Jasa Buat Website.</h2>
+      <p class="sub">TechNova adalah tim kecil yang fokus bikin solusi digital yang beneran kepake dan bikin omzet naik, bukan cuma bagus dilihat.</p>
+    </div>
+    <div class="tentang-box">
+      <h3>Kenapa pilih kami?</h3>
+      <ul class="check">
+        <li>Desain modern & cepat dibuka di HP</li>
+        <li>Fokus ke penjualan, bukan cuma tampilan</li>
+        <li>Garansi revisi & pendampingan 30 hari</li>
+        <li>Harga transparan, tanpa biaya tersembunyi</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="layanan">
+  <span class="label">Layanan Kami</span>
+  <h2 class="judul">Apa yang bisa kami bantu?</h2>
+  <div class="layanan-grid">
+    <div class="card"><div class="icon">🌐</div><span class="angka">01</span><h3>Pengembangan Web</h3><p>Website company profile, toko online, landing page yang cepat dan mudah ditemukan di Google.</p></div>
+    <div class="card"><div class="icon">💡</div><span class="angka">02</span><h3>Konsultasi TI</h3><p>Bingung mau digitalisasi dari mana? Kami petakan kebutuhan & buatkan roadmapnya.</p></div>
+    <div class="card"><div class="icon">🎨</div><span class="angka">03</span><h3>Desain UI/UX</h3><p>Desain aplikasi & website yang cantik, simpel, dan bikin pelanggan betah.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="porto">
+  <span class="label">Portofolio Kami</span>
+  <h2 class="judul">Hasil kerja terbaru</h2>
+  <div class="porto-grid">
+    <div class="porto p1"><span>WEBSITE • TOKO ONLINE</span><b>Toko Fashion Bandung</b></div>
+    <div class="porto p2"><span>APLIKASI • BOOKING</span><b>Aplikasi Salon & Barbershop</b></div>
+    <div class="porto p3"><span>LANDING PAGE • UMKM</span><b>Kopi Kekinian Jakarta</b></div>
+  </div>
+</section>
+
+<section class="wrap" id="kontak">
+  <div class="kontak">
+    <div>
+      <h2>Punya ide bisnis?<br>Ngobrol dulu aja, gratis.</h2>
+      <p>Ceritain aja kebutuhanmu. Kami balas maksimal 1x24 jam. Tanpa komitmen, tanpa maksa.</p>
+      <p style="margin-top:20px;font-weight:700">📧 halo@technova.id<br>📱 +62 812-3456-7890<br>📍 Bandung, Indonesia</p>
+    </div>
+    <form onsubmit="alert('Pesan terkirim! Kami akan hubungi kamu.');return false;">
+      <input type="text" placeholder="Nama Anda" required>
+      <input type="email" placeholder="Email Anda" required>
+      <textarea rows="4" placeholder="Ceritakan kebutuhan Anda..." required></textarea>
+      <button type="submit">Kirim Pesan →</button>
+    </form>
+  </div>
+</section>
+
+<footer>© 2026 TechNova. Dibuat dengan ❤️ di Indonesia.</footer>
+
+</body>
+</html>
